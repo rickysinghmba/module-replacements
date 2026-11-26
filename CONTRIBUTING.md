@@ -36,6 +36,28 @@ When evaluating the replacement, we look for things like:
 
 We may also take other things into consideration, so this is not an exhaustive list.
 
+### Review checklist
+
+These are the checks reviewers usually make when looking at a proposal. If you are submitting one, running through them first saves a round of review. They are guidelines, not hard rules, and the final decision is made case by case.
+
+**The module being replaced**
+
+- It is not already in a manifest and there is no open issue or pull request for it.
+- There is something wrong with the module itself (unmaintained, deprecated, insecure, unusually large or slow, or trivially inlined). A better alternative existing is not enough on its own.
+- Its downloads come from real usage. If most of them come from a single dependent, or an old version of one, it is usually better to fix that dependent upstream than to add the module here.
+
+**The replacement**
+
+- It works for most users of the old module, not only some use cases. If it only fits some cases (for example, a client-only replacement for a module that is also used on servers), an issue in [e18e/ecosystem-issues](https://github.com/e18e/ecosystem-issues) is usually a better fit.
+- A native replacement is available wherever the old module is commonly used. A Node-only API is not a replacement for a module that is also used in browsers, and very new platform features may need to wait until they are more widely supported.
+- A replacement module is already proven in real use, and is at least as capable as what it replaces for most users.
+- Behavioural differences from the old module are called out in the issue, and in the docs or snippet if they affect users.
+
+**Snippets (micro-utilities)**
+
+- An existing snippet is reused where one already does the job.
+- The snippet stays simple and covers the common case, assuming simple inputs rather than handling every edge case the old module supported.
+
 ### Choosing a manifest
 
 We have three types of manifest:
